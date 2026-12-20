@@ -61,7 +61,7 @@ printf '%s\n' "$FREIO_ESTADO"
 python3 -m freio vigiar
 ```
 
-Usa la ruta que se muestra en la terminal desde la que inicias el agente o en el proceso que inicia Claude Code. Consulta el estado con `python3 -m freio --estado /caminho/exibido status`. Mueve el mouse o presiona una tecla. El estado pasa de `armado` a `pausado`. Reanuda con `python3 -m freio --estado /caminho/exibido retomar` desde una terminal de control fuera de la sesión gráfica monitoreada, por ejemplo, mediante una conexión SSH autorizada. Escribir en el escritorio monitoreado puede activar otra pausa. Si la detención quedó bloqueada o se produjo una falla, revisa el motivo, inicia un monitor con una nueva carpeta de estado y pasa esa ruta al consumidor.
+Usa la ruta que se muestra en la terminal desde la que inicias el agente o en el proceso que inicia Claude Code. Consulta el estado con `python3 -m freio --estado /ruta/mostrada status`. Mueve el mouse o presiona una tecla. El estado pasa de `armado` a `pausado`. Reanuda con `python3 -m freio --estado /ruta/mostrada retomar` desde una terminal de control fuera de la sesión gráfica monitoreada, por ejemplo, mediante una conexión SSH autorizada. Escribir en el escritorio monitoreado puede activar otra pausa. Si la detención quedó bloqueada o se produjo una falla, revisa el motivo, inicia un monitor con una nueva carpeta de estado y pasa esa ruta al consumidor.
 
 La alternativa de solo lectura usa `python3 -m freio vigiar --backend evdev --dispositivo /dev/input/eventN --dispositivo /dev/input/eventM` con las rutas reales del mouse y el teclado bajo el control del operador. Para probar sin leer dispositivos físicos, usa el entorno de pruebas con Xvfb.
 
