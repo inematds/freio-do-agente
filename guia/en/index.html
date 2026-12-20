@@ -321,7 +321,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open kit</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Works with local integrations on Linux with X11</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tested on a test screen using mock data</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Try it on a test screen with mock data</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Keyboard and mouse next to a monitor" height="733" src="../assets/hero.jpg" width="1100"/></figure>
@@ -376,7 +376,7 @@
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>The program watches for your input</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>The brake pauses the agent when it detects your input. Press Esc twice, with a break between presses, to trigger a locked stop.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>The brake pauses the agent when it detects your input. Press Esc twice in quick succession (within 0.8 seconds), to trigger a locked stop.</p></div>
 <p class="porque"><span>Why</span> The agent needs to know you’ve taken back control before it acts again.</p>
 </article>
 <article class="passo">
@@ -399,7 +399,7 @@
 <p class="num">Part 1</p>
 <h3>Input monitor</h3>
 <p class="bom">You can pause with the mouse or keyboard.</p>
-<p>Moving the mouse, clicking, or pressing a key can pause the next action. Press Esc twice in quick succession to lock the brake. This works in both SAFE mode, the default that requires approval for the next step, and FREE mode, which you can choose for the task.</p>
+<p>Moving the mouse, clicking, or pressing a key can pause the next action. Press Esc twice in quick succession to lock the brake. This works in both SEGURO (safe) mode, the default that requires approval for the next step, and SOLTO (hands-off) mode, which you can choose for the task.</p>
 <p class="analogia">Like in everyday life: if you ask to hold the line, you decide when to let the next person through.</p>
 <ul class="chips"><li>Mouse and keyboard</li><li>Pause</li><li>Esc twice</li></ul>
 </div>
@@ -410,7 +410,7 @@
 <p class="num">Part 2</p>
 <h3>Window filter</h3>
 <p class="bom">Windows flagged as private stay out.</p>
-<p>The filter checks the title or app type reported by the window. If a rule flags the window as private, the built-in agent blocks the action and may receive a masked image in its place.</p>
+<p>The filter checks the title or app type reported by the window. If a rule flags the window as private, the connected agent blocks the action and may receive a masked image in its place.</p>
 <p class="analogia">Like in everyday life: you show a cover sheet in place of the document you put away.</p>
 <ul class="chips"><li>Title and app</li><li>Masked image</li></ul>
 </div>
@@ -564,7 +564,7 @@
 <details><summary>Does it move my mouse?</summary><p>The monitor reacts to input events. The test uses a simulated mouse on a separate virtual screen.</p></details>
 <details><summary>Does it cost anything?</summary><p>The kit is free and runs on your computer. Any other service you choose to use has its own terms.</p></details>
 <details><summary>When can the agent resume?</summary><p>After a pause, check the screen and resume manually. If the agent has stopped, start a new session.</p></details>
-<details><summary>Does Hands-Off mode override the pause?</summary><p>This mode skips approval for each step. The agent still pauses when it detects your activity, and the window filter stays on.</p></details>
+<details><summary>Does SOLTO (hands-off) mode override the pause?</summary><p>This mode skips approval for each step. The agent still pauses when it detects your activity, and the window filter stays on.</p></details>
 <details><summary>What happens if the monitor closes?</summary><p>The monitor’s signal is only valid for a short time. Once it expires, the checks block further steps.</p></details>
 <details><summary>Can I use it with my agent?</summary><p>The kit uses Playwright to check browser actions. It also includes an example of how to run a check before Claude Code uses a tool. The README shows how to add the check to your agent’s steps.</p></details>
 </div>

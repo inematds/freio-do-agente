@@ -32,7 +32,7 @@ The [guide](https://inematds.github.io/freio-do-agente/guia/en/#jeitos) has thre
 
 | Component | Contract |
 |---|---|
-| Watcher | Mouse movement, a click, or a keypress signals a pause. Two separate presses of Esc within 0,8 s latch the stop state. |
+| Watcher | Mouse movement, a click, or a keypress signals a pause. Two separate presses of Esc within 0.8 s latch the stop state. |
 | State | A local file updated atomically. If the file is missing or invalid, or if the state has expired, the integration blocks the agent. |
 | SEGURO mode | The default. Each step requires explicit confirmation, which the integration validates. |
 | SOLTO mode | Available when explicitly selected by the operator. Pause and stop still apply, and steps that use the window filter remain subject to it. |
@@ -61,7 +61,7 @@ printf '%s\n' "$FREIO_ESTADO"
 python3 -m freio vigiar
 ```
 
-Use the displayed path in the terminal that launches the agent or in the process that launches Claude Code. Check the state with `python3 -m freio --estado /caminho/exibido status`. Move the mouse or press a key. The state changes from `armado` to `pausado`. Resume with `python3 -m freio --estado /caminho/exibido retomar` from a control terminal outside the monitored graphical session, such as an authorized SSH connection. Typing on the monitored desktop may trigger another pause. After a latched stop or a failure, review the cause, start a watcher with a new state directory, and pass the new path to the consumer.
+Use the displayed path in the terminal that launches the agent or in the process that launches Claude Code. Check the state with `python3 -m freio --estado /displayed/path status`. Move the mouse or press a key. The state changes from `armado` to `pausado`. Resume with `python3 -m freio --estado /displayed/path retomar` from a control terminal outside the monitored graphical session, such as an authorized SSH connection. Typing on the monitored desktop may trigger another pause. After a latched stop or a failure, review the cause, start a watcher with a new state directory, and pass the new path to the consumer.
 
 The read-only alternative uses `python3 -m freio vigiar --backend evdev --dispositivo /dev/input/eventN --dispositivo /dev/input/eventM` with the actual paths to the mouse and keyboard devices under the operator’s control. To test without reading physical devices, use the Xvfb test harness.
 
@@ -69,11 +69,11 @@ The read-only alternative uses `python3 -m freio vigiar --backend evdev --dispos
 
 - **Synchronous Playwright.** See [the example](exemplos/playwright_sync.py). Call `passo` for each action, supplying the X11 context and the association between the page and the managed window. The integration must validate that association and confirm which target it controls, even when multiple tabs are open. Pass in the [example policy](exemplos/politica.json) or add the known names from your environment. The capture returns PNG bytes. If blocked, it returns a locally generated image with a blocking banner before reading the window.
 - **Claude Code.** The [example JSON](exemplos/claude-hook.json) and [command](exemplos/pretooluse.sh) show how to use `PreToolUse` from the kit’s root directory. Export `FREIO_ESTADO` before starting Claude. Copy the example into a disposable project and adjust the execution path if the module is outside that project’s root. The example approves no calls in SEGURO mode. In this mode, the integration that collects the operator’s confirmation must run the check for each action with explicit confirmation. Use `python3 -m freio vigiar --modo solto` only for a test where you have chosen to skip that confirmation. The example hook checks for pause and stop. Apply the window filter to browser actions in the adapter.
-- **Stop and expiration.** Consumers check the state before the next step. The signal expires after 1,5 s without an update. Actions already in progress may have taken effect.
+- **Stop and expiration.** Consumers check the state before the next step. The signal expires after 1.5 s without an update. Actions already in progress may have taken effect.
 
 ## Benchmark on this machine
 
-On **20/12/2026**, the benchmark ran 20 relative XTEST pointer movements on a virtual Xvfb server. The timing includes starting xdotool, receiving the event in xinput, and observing the paused state. The median was **8,71 ms**, the 95th percentile was **11,67 ms**, and the maximum was **12,75 ms**. The same run verified that two simulated Esc presses latch the stop and that `retomar` refuses to resume. The benchmark excluded physical mouse input, Wayland, and cancellation of in-progress actions.
+On **December 20, 2026**, the benchmark ran 20 relative XTEST pointer movements on a virtual Xvfb server. The timing includes starting xdotool, receiving the event in xinput, and observing the paused state. The median was **8.71 ms**, the 95th percentile was **11.67 ms**, and the maximum was **12.75 ms**. The same run verified that two simulated Esc presses latch the stop and that `retomar` refuses to resume. The benchmark excluded physical mouse input, Wayland, and cancellation of in-progress actions.
 
 ## Technical references
 
