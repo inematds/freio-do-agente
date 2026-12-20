@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh \"${CLAUDE_PROJECT_DIR:-/nonexistent}/exemplos/pretooluse.sh\" || exit 2",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freno del agente — el próximo clic te espera</title>
+<meta name="description" content="Pon en pausa a tu agente en Linux con el mouse o el teclado. Elige qué ventanas puede usar tu automatización y empieza con una prueba local.">
+<meta property="og:title" content="Freno del agente">
+<meta property="og:description" content="El próximo clic te espera. Kit gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/freio-do-agente/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/freio-do-agente/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/freio-do-agente/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/freio-do-agente/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.brake-demo{display:grid;gap:1rem;min-height:155px;align-content:center;padding:16px}
+.brake-demo kbd,.brake-states b,.route-demo li{border:1px solid var(--line);padding:.35em .64em;border-radius:8px}
+.brake-states{display:flex;flex-wrap:wrap;gap:.45rem}
+.window-demo{position:relative;border:1px solid var(--line);padding:.6rem;border-radius:10px;overflow:hidden}
+.rows-demo{padding:12px 0}
+.mask-demo{position:absolute;inset:36px 0 0;background:var(--card);color:var(--txt);display:grid;place-items:center;border-top:2px solid var(--amb)}
+.route-demo{display:grid;gap:.35rem;margin:0;padding-left:1.4rem}
+.questao .largo img{width:min(100%,480px);display:block;border-radius:12px;margin-block:1rem}
+
+.manchete .l:last-child{color:var(--amb)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">⏸ Freno del agente</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las partes</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Resultados medidos</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Freio do Agente</span> <span class="esp">Para agentes en Linux</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tu agente hará clic.</span> <span class="l">Mueves el mouse.</span> <span class="l">El siguiente paso espera.</span></span>
+</h1>
+<p class="lead">Freio do Agente te ayuda a retomar el control cuando una automatización toma el control de la pantalla. Mueve el mouse o usa el teclado para pausar los pasos que comprueban el estado del freno. Si presionas Esc dos veces, el freno mantiene la pausa hasta que inicies otra sesión.</p>
+</div>
+<figure class="f2"><img alt="Banner de Freio do Agente" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Cómo funciona el freno</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit abierto y gratuito</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona con integraciones locales en Linux con X11</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Prueba en una pantalla de prueba con datos ficticios</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Teclado y mouse junto a un monitor" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Pones una pausa entre lo que haces y el próximo clic del agente.</strong> El kit incluye un monitor de mouse y teclado, un filtro de ventanas y una guía para elegir cómo automatizar la tarea. Conecta estas piezas al agente que ya usas. Empieza en un entorno de prueba con Linux y X11.</p>
+<ul class="tres-j">
+<li>Pausa al detectar actividad. Presiona Esc dos veces para mantener el agente detenido.</li>
+<li>El filtro oculta las ventanas que reconoce en la captura y bloquea las acciones sobre ellas.</li>
+<li>El kit revisa las opciones disponibles antes de abrir el navegador.</li>
+</ul>
+<p class="mut">Cada paso conectado al kit comprueba el estado antes de empezar.</p>
+<h2 style="margin-top:44px">Qué hace el monitor</h2>
+<p class="sub">Si mueves el mouse o presionas una tecla, el monitor le indica al agente que haga una pausa. Registra el estado del freno y descarta qué teclas presionaste.</p>
+<p class="analogia"><b>Como en el día a día</b> Un aviso de pista cerrada impide la próxima salida. Quien ya salió debe seguir su propio procedimiento para detenerse.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Ratón y botón en una pantalla ficticia" class="quem-img" height="507" loading="lazy" src="../assets/quem-leigo.jpg" width="760"/>
+<h3>Compartes la pantalla con un agente</h3>
+<p>El agente llena un formulario mientras observas. Quieres tomar el control si necesitas corregir algo.</p>
+<p class="usa">Usa el supervisor y la pausa.</p></article>
+<article class="pub"><img alt="Monitor con una ventana cubierta" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>Alternas entre el trabajo y tus cuentas personales</h3>
+<p>Quieres marcar las ventanas personales que la automatización debe ignorar y hacer una prueba con datos ficticios.</p>
+<p class="usa">Usa el filtro de ventanas.</p></article>
+<article class="pub"><img alt="Teclado y terminal en pausa" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>Mantienes una automatización de tu equipo</h3>
+<p>Necesitas integrar el freno en la secuencia de pasos y mostrarle al equipo qué pasa si el supervisor se desconecta.</p>
+<p class="usa">Usa las pruebas del kit y el manual de construcción.</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Seis tarjetas con los pasos de Freio do Agente" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Cómo usar el freno</h2>
+<p class="sub">Empieza con una ventana de prueba y una acción sencilla que puedas deshacer.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Define qué puede hacer el agente</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Elige una ventana de trabajo, marca tus ventanas personales y empieza con el modo de aprobación paso a paso.</p></div>
+<p class="porque"><span>Por qué</span> Así sabrás de antemano dónde puede actuar el agente.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>El programa detecta cuando intervienes</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Cuando detecta actividad, el freno entra en pausa. Presiona Esc dos veces por separado para activar la parada con bloqueo.</p></div>
+<p class="porque"><span>Por qué</span> Antes de seguir, el agente necesita saber que recuperaste el control.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Decide cuándo continuar</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Antes de cada paso, el agente integrado consulta la señal.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Después de una pausa, revisa la ventana y autoriza al agente a continuar. Tras una parada con bloqueo, inicia una sesión nueva.</p></div>
+<p class="porque"><span>Por qué</span> La siguiente acción debe tener sentido para ti.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las tres partes</p>
+<h2>Qué revisa el freno</h2>
+<p class="sub">Las escenas son demostraciones. Puedes pausarlas y repetir cada secuencia.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>El siguiente paso espera</span><button data-btn="" type="button">Pausar</button></div><div class="brake-demo"><div><kbd data-at="1">Ratón</kbd> <kbd data-at="2">Esc</kbd> <kbd data-at="3">Esc</kbd></div><div class="brake-states"><b>Listo</b><b data-at="1">En pausa</b><b data-at="3">Detenido</b></div></div></div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>Detector de actividad</h3>
+<p class="bom">Puedes pedir una pausa con la mano.</p>
+<p>Mover el ratón, hacer clic o pulsar una tecla puede pausar la siguiente acción. Si pulsas Esc dos veces seguidas, la acción se detiene. La regla se aplica tanto en el modo seguro, que viene activado por defecto y exige aprobar el siguiente paso, como en el modo libre, que puedes elegir para la tarea.</p>
+<p class="analogia">Como en el día a día: si pides una pausa en una fila, decides cuándo atender a la siguiente persona.</p>
+<ul class="chips"><li>Ratón y teclado</li><li>Pausa</li><li>Esc dos veces</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Ventana fuera de la lista de trabajo</span><button data-btn="" type="button">Pausar</button></div><div class="brake-demo"><div class="window-demo"><b>Ventana de prueba</b><div class="rows-demo">Datos ficticios<br/>Ejemplo de captura</div><div class="mask-demo" data-at="2">Imagen censurada</div></div><b data-at="3">Acción rechazada</b></div></div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>Filtro de ventanas</h3>
+<p class="bom">La ventana marcada queda fuera.</p>
+<p>El filtro revisa el título o el tipo de aplicación que indica la ventana. Si la regla detecta una ventana privada, el agente integrado rechaza la acción y puede recibir una imagen censurada en su lugar.</p>
+<p class="analogia">Como en el día a día: muestras una hoja en blanco en lugar del documento que guardaste.</p>
+<ul class="chips"><li>Título y aplicación</li><li>Imagen censurada</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Elección de la ruta</span><button data-btn="" type="button">Pausar</button></div><div class="brake-demo"><ol class="route-demo"><li data-at="1">Conexión directa autorizada</li><li data-at="2">Herramienta de terminal</li><li data-at="3">Conector del agente</li><li data-at="4">Navegador al final</li></ol></div></div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>Orden de las rutas</h3>
+<p class="bom">El navegador queda como última opción.</p>
+<p>Indicas qué rutas están disponibles para la tarea. El kit busca primero una conexión directa autorizada (API). Luego busca un comando de terminal, un conector del agente (MCP) y, por último, la interfaz del navegador.</p>
+<p class="analogia">Como en el día a día: consulta la lista de inventario antes de recorrer los pasillos.</p>
+<ul class="chips"><li>Cuatro rutas</li><li>Elección local</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Detector</th><th>Filtro</th><th>Orden de las rutas</th></tr></thead>
+<tbody>
+<tr><th>Qué revisa</th><td>Actividad de quien usa el equipo</td><td>Ventana identificada</td><td>Rutas indicadas</td></tr>
+<tr><th>Cuándo interviene</th><td>Antes del siguiente paso</td><td>Antes de la acción o la captura</td><td>Antes de elegir cómo actuar</td></tr>
+<tr><th>Qué cambia</th><td>Pausa o detiene la acción</td><td>Rechaza la acción y puede censurar la imagen</td><td>Indica la primera ruta disponible</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Qué pasa al activar la pausa</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span> ¿Y si el clic ya se envió?</h3>
+<p class="sub">El agente detecta la pausa en la siguiente verificación. Una acción ya enviada puede completarse.</p><figure class="largo"><img alt="Tecla Esc del teclado" loading="lazy" src="../assets/questao-pausa.jpg"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Acción pendiente</h3>
+<p>El agente consulta el estado antes de dar el siguiente paso.</p>
+<p class="medido">Puedes probar la pausa con una página ficticia.</p>
+</div>
+<div class="bloco">
+<h3>Acción ya enviada</h3>
+<p class="mut">Una confirmación ya enviada puede poner en marcha una tarea en otro sistema.</p>
+<div class="msgs">
+<p class="msg">Acción pendiente → la pausa puede bloquear el siguiente intento.</p>
+<p class="msg">Acción ya enviada → revisa qué pasó en la aplicación de destino.</p>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> Si cierras la fila, se suspende la atención a la siguiente persona. Lo que ya se envió sigue hacia su destino.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span> ¿El filtro reconoce todas las ventanas privadas?</h3>
+<p class="sub">El filtro usa el título y el nombre de la aplicación que indica la ventana. Prueba con los nombres que aparecen en tu computadora.</p><figure class="largo"><img alt="Ventana ficticia cubierta" loading="lazy" src="../assets/questao-janela.jpg"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Qué puedes marcar</h3>
+<ul class="lista sim">
+<li><div><strong>Ventana privada reconocida</strong><span>si su título o clase coincide con una regla.</span></div></li>
+<li><div><strong>Gestor de contraseñas identificado</strong><span>según las reglas de nombres de tu sistema.</span></div></li>
+<li><div><strong>Aplicación del banco o ventana que elijas</strong><span>si agregas una regla antes de usar el agente.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué límites tiene la regla</h3>
+<ul class="lista">
+<li><div><strong>Datos incompletos para identificar la ventana</strong><span>el kit pide más información antes de permitir la acción.</span></div></li>
+<li><div><strong>Pestaña o sitio que cambia dentro de la ventana</strong><span>el título puede ser impreciso y la ventana puede cambiar entre verificaciones.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> Una etiqueta ayuda a distinguir los cajones. Revisa también qué hay dentro de cada uno.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Prepara una sesión de prueba</h2>
+<p class="sub"><strong>Empieza con datos ficticios.</strong> Elige una acción sencilla y comprueba si tu agente recibe la señal de pausa.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Linux con X11</strong><span>El monitor y el filtro están diseñados para funcionar en X11, una sesión gráfica de Linux.</span></div></li>
+<li><div><strong>Una integración con tu agente</strong><span>Conecta la verificación a cada paso que quieras controlar. El README muestra cómo hacerlo.</span></div></li>
+<li><div><strong>Ventana de prueba</strong><span>Haz pruebas con datos de ejemplo y marca las ventanas que quieras excluir antes de usar el kit a diario.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no garantiza</h3>
+<ul class="lista">
+<li><div><strong>Deshacer una acción completada</strong><span>El freno puede bloquear el siguiente paso.</span></div></li>
+<li><div><strong>Cubrir todas las aplicaciones</strong><span>La regla depende del nombre que reporta la ventana.</span></div></li>
+<li><div><strong>Que el filtro funcione en Wayland</strong><span>Wayland es otra sesión gráfica. La identificación de ventanas de este kit se diseñó para X11.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Pega la instrucción y haz la primera prueba</h2>
+<ol class="tres">
+<li><p>Abre tu herramienta de IA que trabaja con archivos locales.</p></li>
+<li><p>Copia la instrucción de abajo. Pídele a la IA que explique qué va a probar.</p></li>
+<li><p>Cuando pasen todas las pruebas, elige una acción de ejemplo y fíjate en qué momento interviene el freno.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>La instrucción prepara una prueba local con datos ficticios.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee https://github.com/inematds/freio-do-agente, el README y el manual de implementación. Explica cómo se integra Freio do Agente con mi automatización en Linux. Con mi autorización, descarga el kit en una carpeta de prueba y ejecuta todas las pruebas sin tocar mi escritorio. Muéstrame cuáles pasaron. Identifica en qué punto mi automatización consulta el freno antes de actuar. Prepara una prueba con una ventana ficticia, una pausa al detectar actividad y una detención al presionar Esc dos veces. Espera mi autorización antes de cambiar la configuración o monitorear mi entorno real.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres ver cómo funciona sin instalarlo?</h3><p class="mut">Explora las tres demostraciones en <a href="#jeitos">Las tres partes</a>.</p></div>
+<div class="bloco"><h3>¿Dónde lo puedes descargar?</h3><p class="mut">Descarga el kit abierto desde GitHub. El repositorio es <a href="https://github.com/inematds/freio-do-agente" rel="noopener" target="_blank">github.com/inematds/freio-do-agente</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y archivos están en el <a href="https://github.com/inematds/freio-do-agente/blob/main/README.es.md" rel="noopener" target="_blank">README</a>. Para armarlo desde cero, consulta el <a href="https://github.com/inematds/freio-do-agente/blob/main/PLAYBOOK.es.md" rel="noopener" target="_blank">manual de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Resultados medidos</p>
+<h2>La prueba de entrada y pausa</h2>
+<div class="numeros">
+<div class="numero"><b>8,71 ms</b><span>Mediana en 20 movimientos simulados en X11 virtual; percentil 95 de 11,67 ms.</span></div>
+<div class="numero"><b>25 pruebas</b><span>La batería local cubre caducidad, pausa, parada bloqueada, ventanas denegadas y elección de rutas.</span></div>
+
+
+</div>
+<p class="sub" style="font-size:.93rem">Medido en este equipo el 20 de diciembre de 2026. Consulta los tiempos y las condiciones para repetir la prueba en el <a href="https://github.com/inematds/freio-do-agente/blob/main/README.es.md">README</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Antes de conectarlo a tu agente</h2>
+<div class="faq">
+<details><summary>¿Mueve mi mouse?</summary><p>El monitor reacciona a las señales del teclado y del mouse. La prueba usa un mouse simulado en una pantalla virtual separada.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y funciona en tu equipo. Si decides usar otro servicio, se aplican las condiciones de ese servicio.</p></details>
+<details><summary>¿Cuándo puede continuar el agente?</summary><p>Después de una pausa, revisa la pantalla y reanuda la sesión manualmente. Si la sesión está detenida, inicia una nueva.</p></details>
+<details><summary>¿El modo libre ignora la pausa?</summary><p>Este modo no requiere aprobar cada paso. La pausa por actividad y el filtro de ventanas siguen activos.</p></details>
+<details><summary>¿Qué pasa si se cierra el monitor?</summary><p>La señal dura poco. Las verificaciones bloquean los pasos cuando vence la señal.</p></details>
+<details><summary>¿Puedo usarlo con mi agente?</summary><p>El kit incluye una integración para acciones en el navegador con Playwright y un ejemplo de cómo verificar cada paso antes de usar las herramientas de Claude Code. Consulta el README para ver cómo añadir esa verificación a tus pasos.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué acción de tu agente te gustaría poder detener?</h2>
+<p>La guía y el kit están gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#passos">Ver la ruta</a> · <a href="https://github.com/inematds/freio-do-agente/blob/main/PLAYBOOK.es.md">Construir desde cero (manual)</a> · <a href="https://github.com/inematds/freio-do-agente">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Freno del agente · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/freio-do-agente" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='freio-do-agente-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

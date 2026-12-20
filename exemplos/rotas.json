@@ -1,0 +1,8 @@
+{
+  "ler-relatorio": [
+    {"tipo": "navegador", "nome": "painel de relatórios", "disponivel": true},
+    {"tipo": "api", "nome": "API de relatórios", "disponivel": true, "autorizada": false},
+    {"tipo": "cli", "nome": "comando local de relatórios", "disponivel": true},
+    {"tipo": "mcp", "nome": "conector de relatórios", "disponivel": true}
+  ]
+}

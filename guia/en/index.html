@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Brake — your next click waits for you</title>
+<meta name="description" content="Pause your agent on Linux with your mouse or keyboard. Choose which windows your automation can use and start with a local trial run.">
+<meta property="og:title" content="Agent Brake">
+<meta property="og:description" content="Your next click waits for you. Get the free kit at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/freio-do-agente/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/freio-do-agente/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/freio-do-agente/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/freio-do-agente/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.brake-demo{display:grid;gap:1rem;min-height:155px;align-content:center;padding:16px}
+.brake-demo kbd,.brake-states b,.route-demo li{border:1px solid var(--line);padding:.35em .64em;border-radius:8px}
+.brake-states{display:flex;flex-wrap:wrap;gap:.45rem}
+.window-demo{position:relative;border:1px solid var(--line);padding:.6rem;border-radius:10px;overflow:hidden}
+.rows-demo{padding:12px 0}
+.mask-demo{position:absolute;inset:36px 0 0;background:var(--card);color:var(--txt);display:grid;place-items:center;border-top:2px solid var(--amb)}
+.route-demo{display:grid;gap:.35rem;margin:0;padding-left:1.4rem}
+.questao .largo img{width:min(100%,480px);display:block;border-radius:12px;margin-block:1rem}
+
+.manchete .l:last-child{color:var(--amb)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">⏸ Agent Brake</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">The parts</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Freio do Agente</span> <span class="esp">For agents on Linux</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Your agent will click.</span> <span class="l">You move the mouse.</span> <span class="l">The next step waits.</span></span>
+</h1>
+<p class="lead">Freio do Agente helps you take back control when automation takes over your screen. Move the mouse or use the keyboard to pause upcoming steps that check the brake. Tap Esc twice to keep those steps paused until you start another session.</p>
+</div>
+<figure class="f2"><img alt="Freio do Agente banner" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See how the brake works</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open kit</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Works with local integrations on Linux with X11</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tested on a test screen using mock data</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Keyboard and mouse next to a monitor" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You can pause the agent’s next click by moving the mouse or pressing a key.</strong> The kit includes a mouse and keyboard monitor, a window filter, and a guide to choosing what to automate. You connect these tools to the agent you already use. Start in a test environment with Linux and X11.</p>
+<ul class="tres-j">
+<li>Mouse or keyboard activity pauses the agent. Press Esc twice to keep it stopped.</li>
+<li>The kit masks filtered windows in screenshots and blocks actions in those windows.</li>
+<li>The kit checks which options are available before opening the browser.</li>
+</ul>
+<p class="mut">Every step connected to the kit checks whether the agent can proceed before it starts.</p>
+<h2 style="margin-top:44px">What the monitor does</h2>
+<p class="sub">The monitor tells the agent to pause when you move the mouse or press a key. It records whether the agent should pause and discards which keys you pressed.</p>
+<p class="analogia"><b>Like in everyday life:</b> A runway closure stops the next takeoff. A pilot who has already started down the runway follows their own stopping procedure.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mouse and button on a mock screen" class="quem-img" height="507" loading="lazy" src="../assets/quem-leigo.jpg" width="760"/>
+<h3>You share your screen with an agent</h3>
+<p>The agent fills out a form while you watch. You want to take over if it goes off track.</p>
+<p class="usa">Use the watchdog and pause controls.</p></article>
+<article class="pub"><img alt="Monitor with a window hidden from view" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>You switch between work and personal accounts</h3>
+<p>You want to flag personal windows for the automation to skip and practice with sample data.</p>
+<p class="usa">Use the window filter.</p></article>
+<article class="pub"><img alt="Keyboard and a paused terminal" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>You maintain an automated workflow for your team</h3>
+<p>You need to add a stop control to the workflow and show your team what happens if the watchdog stops responding.</p>
+<p class="usa">Use the kit’s tests and build guide.</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Six cards showing the steps for Freio do Agente" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>How to set up the brake</h2>
+<p class="sub">Start with a test window and a simple action you can undo.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You decide what the agent can do</h3></header>
+<div class="quem"><span class="tag">You</span><p>Choose a work window, mark your personal windows, and start in step-by-step approval mode.</p></div>
+<p class="porque"><span>Why</span> You’ll know where the agent can act.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The program watches for your input</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>The brake pauses the agent when it detects your input. Press Esc twice, with a break between presses, to trigger a locked stop.</p></div>
+<p class="porque"><span>Why</span> The agent needs to know you’ve taken back control before it acts again.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>You choose when to resume</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>The connected agent checks the brake signal before each new step.</p></div>
+<div class="quem"><span class="tag">You</span><p>After a pause, check the window and let the agent resume. After a locked stop, start a new session.</p></div>
+<p class="porque"><span>Why</span> The next action needs to make sense to you.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The three parts</p>
+<h2>What the brake checks</h2>
+<p class="sub">These scenes are demos. You can pause and replay each one.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>The next step waits</span><button data-btn="" type="button">Pause</button></div><div class="brake-demo"><div><kbd data-at="1">Mouse</kbd> <kbd data-at="2">Esc</kbd> <kbd data-at="3">Esc</kbd></div><div class="brake-states"><b>Ready</b><b data-at="1">Paused</b><b data-at="3">Stopped</b></div></div></div>
+<div class="jl-txt">
+<p class="num">Part 1</p>
+<h3>Input monitor</h3>
+<p class="bom">You can pause with the mouse or keyboard.</p>
+<p>Moving the mouse, clicking, or pressing a key can pause the next action. Press Esc twice in quick succession to lock the brake. This works in both SAFE mode, the default that requires approval for the next step, and FREE mode, which you can choose for the task.</p>
+<p class="analogia">Like in everyday life: if you ask to hold the line, you decide when to let the next person through.</p>
+<ul class="chips"><li>Mouse and keyboard</li><li>Pause</li><li>Esc twice</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Window outside the task list</span><button data-btn="" type="button">Pause</button></div><div class="brake-demo"><div class="window-demo"><b>Test window</b><div class="rows-demo">Sample data<br/>Example screenshot</div><div class="mask-demo" data-at="2">Masked image</div></div><b data-at="3">Action blocked</b></div></div>
+<div class="jl-txt">
+<p class="num">Part 2</p>
+<h3>Window filter</h3>
+<p class="bom">Windows flagged as private stay out.</p>
+<p>The filter checks the title or app type reported by the window. If a rule flags the window as private, the built-in agent blocks the action and may receive a masked image in its place.</p>
+<p class="analogia">Like in everyday life: you show a cover sheet in place of the document you put away.</p>
+<ul class="chips"><li>Title and app</li><li>Masked image</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Choosing a route</span><button data-btn="" type="button">Pause</button></div><div class="brake-demo"><ol class="route-demo"><li data-at="1">Authorized direct connection</li><li data-at="2">Terminal tool</li><li data-at="3">Agent connector</li><li data-at="4">Browser last</li></ol></div></div>
+<div class="jl-txt">
+<p class="num">Part 3</p>
+<h3>Route priority</h3>
+<p class="bom">The browser comes last.</p>
+<p>You tell the kit which routes are available for the task. It looks first for an authorized direct connection (API), then for a terminal command, then for an agent connector (MCP), and finally for the browser interface.</p>
+<p class="analogia">Like in everyday life: check the inventory list before walking the aisles.</p>
+<ul class="chips"><li>Four routes</li><li>Local choice</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Input monitor</th><th>Window filter</th><th>Route priority</th></tr></thead>
+<tbody>
+<tr><th>What it checks</th><td>Your mouse and keyboard activity</td><td>Window details</td><td>Routes you provide</td></tr>
+<tr><th>When it runs</th><td>Before the next step</td><td>Before an action or screenshot</td><td>Before choosing how to act</td></tr>
+<tr><th>What it does</th><td>Pauses or stops the action</td><td>Blocks the action and can mask the image</td><td>Identifies the first available route</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>What happens when you pause</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span> What if the click already went through?</h3>
+<p class="sub">The agent sees the pause at its next check. An action it already sent may still finish.</p><figure class="largo"><img alt="Esc key on a keyboard" loading="lazy" src="../assets/questao-pausa.jpg"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Pending action</h3>
+<p>The agent checks whether it’s paused before taking the next step.</p>
+<p class="medido">You can practice pausing with a mock page.</p>
+</div>
+<div class="bloco">
+<h3>Action already sent</h3>
+<p class="mut">A confirmation that went through may start work in another system.</p>
+<div class="msgs">
+<p class="msg">Pending action → pausing can block the next attempt.</p>
+<p class="msg">Action already sent → check what happened in the app that received it.</p>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life</b> Closing a line stops the next person from being served. Anything already sent out keeps going to its destination.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span> Does the filter recognize every private window?</h3>
+<p class="sub">The filter relies on the title and app name the window reports. Test the names you see on your computer.</p><figure class="largo"><img alt="Covered mock window" loading="lazy" src="../assets/questao-janela.jpg"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>What you flag</h3>
+<ul class="lista sim">
+<li><div><strong>Recognized private browsing window</strong><span>with a title or window class that matches a rule.</span></div></li>
+<li><div><strong>Recognized password manager</strong><span>based on the naming rules for your setup.</span></div></li>
+<li><div><strong>Banking app or window you choose</strong><span>with a rule you add before using the agent.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Where the rule has limits</h3>
+<ul class="lista">
+<li><div><strong>Missing window details</strong><span>the kit asks for enough information before letting the agent proceed.</span></div></li>
+<li><div><strong>Tab or website that changes inside the window</strong><span>the title may be inaccurate, and the window can change between checks.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life</b> Labels help you tell drawers apart. Check what’s actually inside them, too.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>Set up a test session</h2>
+<p class="sub"><strong>Start with sample data.</strong> Pick a simple action and check that your agent pauses.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>Linux with X11</strong><span>X11 is the Linux graphical session that the monitor and filter are built for.</span></div></li>
+<li><div><strong>An integration with your agent</strong><span>Add the check to each step you want to control. The README shows you how.</span></div></li>
+<li><div><strong>A test window</strong><span>Try it with sample data and mark the windows you want to exclude before using it day to day.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Limits of the kit</h3>
+<ul class="lista">
+<li><div><strong>Undoing a completed action</strong><span>The kit can block the next step.</span></div></li>
+<li><div><strong>Covering every app</strong><span>The rule depends on the name the window reports.</span></div></li>
+<li><div><strong>Running the filter on Wayland</strong><span>Wayland is another graphical session. The kit is built to identify windows on X11.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>Paste the prompt and run your first trial</h2>
+<ol class="tres">
+<li><p>Open the AI tool you use to work with local files.</p></li>
+<li><p>Copy the prompt below. Ask the AI to explain what it will test.</p></li>
+<li><p>Once the tests pass, choose a sample action and see when the brake kicks in.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>The prompt sets up a local trial with mock data.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read https://github.com/inematds/freio-do-agente, the README, and the playbook. Explain how Freio do Agente fits into my Linux automation. Once I give you the go-ahead, download the kit to a test folder and run the test suite without touching my desktop. Show me which tests passed. Point out where my automation checks the brake before taking action. Set up a trial with a mock window, a pause triggered by activity, and a stop triggered by pressing Esc twice. Wait for my go-ahead before changing any settings or monitoring my actual environment.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Want to see how it works without installing it?</h3><p class="mut">Explore the three demos in <a href="#jeitos">The three parts</a>.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">Download the open-source kit from GitHub. The repository is at <a href="https://github.com/inematds/freio-do-agente" rel="noopener" target="_blank">github.com/inematds/freio-do-agente</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You’ll find the commands and files in the <a href="https://github.com/inematds/freio-do-agente/blob/main/README.en.md" rel="noopener" target="_blank">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/freio-do-agente/blob/main/PLAYBOOK.en.md" rel="noopener" target="_blank">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>See the project in action</h2>
+
+<!-- VIDEOS:INICIO -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The input and pause test</h2>
+<div class="numeros">
+<div class="numero"><b>8.71 ms</b><span>Median across 20 simulated movements on virtual X11; p95 was 11.67 ms.</span></div>
+<div class="numero"><b>25 tests</b><span>The local suite covers expiry, pause, latched stop, denied windows and route selection.</span></div>
+
+
+</div>
+<p class="sub" style="font-size:.93rem">Measured on this machine on December 20, 2026. See the timing results and how to reproduce them in the <a href="https://github.com/inematds/freio-do-agente/blob/main/README.en.md">README</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Before you connect the kit to your agent</h2>
+<div class="faq">
+<details><summary>Does it move my mouse?</summary><p>The monitor reacts to input events. The test uses a simulated mouse on a separate virtual screen.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and runs on your computer. Any other service you choose to use has its own terms.</p></details>
+<details><summary>When can the agent resume?</summary><p>After a pause, check the screen and resume manually. If the agent has stopped, start a new session.</p></details>
+<details><summary>Does Hands-Off mode override the pause?</summary><p>This mode skips approval for each step. The agent still pauses when it detects your activity, and the window filter stays on.</p></details>
+<details><summary>What happens if the monitor closes?</summary><p>The monitor’s signal is only valid for a short time. Once it expires, the checks block further steps.</p></details>
+<details><summary>Can I use it with my agent?</summary><p>The kit uses Playwright to check browser actions. It also includes an example of how to run a check before Claude Code uses a tool. The README shows how to add the check to your agent’s steps.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What would you like to be able to stop your agent from doing?</h2>
+<p>The guide and kit are available free online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="#passos">See the roadmap</a> · <a href="https://github.com/inematds/freio-do-agente/blob/main/PLAYBOOK.en.md">Build from scratch (playbook)</a> · <a href="https://github.com/inematds/freio-do-agente">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Agent Brake · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/freio-do-agente" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='freio-do-agente-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
