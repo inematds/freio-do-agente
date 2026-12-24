@@ -20,6 +20,28 @@ La [guía](https://inematds.github.io/freio-do-agente/guia/es/#jeitos) tiene tre
 
 > Lee el README y el playbook. Cuando te dé mi aprobación, descarga el kit en una carpeta de prueba y ejecuta la suite sin tocar mi escritorio. Muéstrame en qué pasos mi agente consultaría el freno. Espera mi aprobación antes de monitorear mi entorno o cambiar la configuración.
 
+## Qué incluye el kit
+
+Este kit te ayuda a pausar el siguiente paso de tu agente en Linux con el mouse o el teclado y a decidir cuándo puede continuar. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Monitor de mouse y teclado](freio/backends.py)**: le indica al agente que haga una pausa cuando mueves el mouse, haces clic o presionas una tecla. Si presionas Esc dos veces seguidas, se activa la parada con bloqueo.
+- **[Controles del freno](freio/__main__.py)**: activa el monitor, muestra el estado del freno y te permite reanudar la tarea después de una pausa desde la terminal.
+- **[Estado con vigencia breve](freio/estado.py)**: guarda la señal del freno sin registrar qué teclas presionaste. Si la señal falta o caduca, la comprobación rechaza el paso.
+- **[Comprobación por paso e imagen censurada](freio/integracao.py)**: comprueba el estado del freno antes y después de cada paso conectado al kit y sustituye la captura rechazada por una imagen censurada.
+- **[Filtro de ventanas](freio/janelas.py)**: bloquea las acciones sobre ventanas que coinciden con términos de la lista, como «password», «banco» e «incógnito», o que no se pueden identificar con suficiente información.
+- **[Orden de las rutas de automatización](freio/escada.py)**: indica la primera opción disponible en este orden: conexión directa por API autorizada, comando local en la terminal, conector del agente (MCP) y navegador. No ejecuta ninguna acción.
+
+**Qué más incluye el kit**
+
+- **[Ejemplos de integración con el agente](exemplos)**: muestra cómo conectar el freno a Claude Code y a Playwright, una herramienta que controla el navegador.
+- **[Plantilla de reglas para ventanas](exemplos/politica.json)**: incluye términos adicionales para identificar ventanas que quieres bloquear y un ejemplo de excepción que puedes adaptar.
+- **[Plantilla del catálogo de rutas](exemplos/rotas.json)**: incluye un catálogo ficticio con las posibles rutas de una tarea para que las reemplaces por las tuyas.
+- **[Playbook de implementación](PLAYBOOK.es.md)**: explica cómo integrar las piezas en cuatro pasos, con comprobaciones, una instrucción lista para darle a tu IA y ayuda para resolver errores.
+- **[Pruebas automatizadas](tests)**: comprueba la pausa, la parada con bloqueo, el filtro de ventanas y la elección de la ruta con eventos ficticios, sin vigilar tu pantalla.
+- **[Banco de pruebas de respuesta](bancada/latencia_xvfb.py)**: mide cuánto tarda en activarse la pausa y comprueba qué pasa al presionar Esc dos veces en una pantalla virtual, sin mover tu mouse.
+
 ## Instalación técnica
 
 - El kit usa Python 3.10+ en Linux, sin paquetes externos de Python. Las pruebas básicas usan eventos ficticios.

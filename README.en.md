@@ -20,6 +20,28 @@ The [guide](https://inematds.github.io/freio-do-agente/guia/en/#jeitos) has thre
 
 > Read the README and the playbook. Once I give you the go-ahead, download the kit into a test folder and run the suite without touching my desktop. Show me where my agent would check the brake before taking a step. Wait for my go-ahead before monitoring my environment or changing the configuration.
 
+## What’s in the kit
+
+This kit helps you pause your agent’s next step on Linux with your mouse or keyboard and decide when it resumes. Here’s what you get:
+
+**Main components**
+
+- **[Mouse and keyboard monitor](freio/backends.py)**: signals a pause when you move the mouse, click, or press a key. Press Esc twice in quick succession to trigger a locked stop.
+- **[Terminal controls for the brake](freio/__main__.py)**: lets you start the monitor, check its status, and resume after a pause, all from the terminal.
+- **[Brake signal with a short expiration](freio/estado.py)**: stores the brake signal without recording which keys you press. The check blocks the step if the signal is missing or expired.
+- **[Step checks and screenshot masking](freio/integracao.py)**: checks the brake before and after each connected step and replaces any blocked screenshot with a masked image.
+- **[Window filter](freio/janelas.py)**: blocks windows that match listed terms such as “password,” “bank,” and “incognito,” or that don’t provide enough information to identify them.
+- **[Route priority](freio/escada.py)**: identifies the first available route in order of priority, starting with an authorized direct connection (API), followed by a local terminal command, an agent connector (MCP), and finally the browser interface. It doesn’t execute the task.
+
+**What’s included**
+
+- **[Agent integration examples](exemplos)**: shows how to connect the brake to Claude Code and Playwright, a tool for controlling the browser.
+- **[Window filter rules template](exemplos/politica.json)**: includes additional terms for flagging windows to block and a sample exception you can adapt.
+- **[Route catalog template](exemplos/rotas.json)**: includes a sample catalog of available routes for a fictional task that you can replace with your own.
+- **[Implementation playbook](PLAYBOOK.en.md)**: walks you through setup in four steps, with checks, a ready-to-use prompt for your AI, and troubleshooting help.
+- **[Automated tests](tests)**: tests the pause, locked stop, window filter, and route selection with simulated events, without monitoring your screen.
+- **[Timing benchmark](bancada/latencia_xvfb.py)**: measures how long it takes to pause and tests pressing Esc twice on a virtual display without moving your mouse.
+
 ## Technical setup
 
 - The kit uses Python 3.10+ on Linux and requires no third-party Python packages. Basic tests use synthetic events.

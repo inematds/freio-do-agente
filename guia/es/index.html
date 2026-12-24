@@ -330,7 +330,7 @@
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">En una frase</p>
+<p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Pones una pausa entre lo que haces y el próximo clic del agente.</strong> El kit incluye un monitor de mouse y teclado, un filtro de ventanas y una guía para elegir cómo automatizar la tarea. Conecta estas piezas al agente que ya usas. Empieza en un entorno de prueba con Linux y X11.</p>
 <ul class="tres-j">
 <li>Pausa al detectar actividad. Presiona Esc dos veces para mantener el agente detenido.</li>
@@ -505,6 +505,36 @@
 <li><div><strong>Deshacer una acción completada</strong><span>El freno puede bloquear el siguiente paso.</span></div></li>
 <li><div><strong>Cubrir todas las aplicaciones</strong><span>La regla depende del nombre que reporta la ventana.</span></div></li>
 <li><div><strong>Que el filtro funcione en Wayland</strong><span>Wayland es otra sesión gráfica. La identificación de ventanas de este kit se diseñó para X11.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a pausar el siguiente paso de tu agente en Linux con el mouse o el teclado y a decidir cuándo puede continuar. Para eso, recibes todo lo que está en la lista de abajo. Es abierto y gratuito, y no requiere claves de API. Necesitas Linux, Python 3.10 o posterior y un agente que puedas conectar a las piezas del kit.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Monitor de mouse y teclado</strong><span>le indica al agente que haga una pausa cuando mueves el mouse, haces clic o presionas una tecla. Si presionas Esc dos veces seguidas, se activa la parada con bloqueo.</span></div></li>
+<li><div><strong>Controles del freno</strong><span>activa el monitor, muestra el estado del freno y te permite reanudar la tarea después de una pausa desde la terminal.</span></div></li>
+<li><div><strong>Estado con vigencia breve</strong><span>guarda la señal del freno sin registrar qué teclas presionaste. Si la señal falta o caduca, la comprobación rechaza el paso.</span></div></li>
+<li><div><strong>Comprobación por paso e imagen censurada</strong><span>comprueba el estado del freno antes y después de cada paso conectado al kit y sustituye la captura rechazada por una imagen censurada.</span></div></li>
+<li><div><strong>Filtro de ventanas</strong><span>bloquea las acciones sobre ventanas que coinciden con términos de la lista, como «password», «banco» e «incógnito», o que no se pueden identificar con suficiente información.</span></div></li>
+<li><div><strong>Orden de las rutas de automatización</strong><span>indica la primera opción disponible en este orden: conexión directa por API autorizada, comando local en la terminal, conector del agente (MCP) y navegador. No ejecuta ninguna acción.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué más incluye el kit</h3>
+<ul class="lista sim">
+<li><div><strong>Ejemplos de integración con el agente</strong><span>muestra cómo conectar el freno a Claude Code y a Playwright, una herramienta que controla el navegador.</span></div></li>
+<li><div><strong>Plantilla de reglas para ventanas</strong><span>incluye términos adicionales para identificar ventanas que quieres bloquear y un ejemplo de excepción que puedes adaptar.</span></div></li>
+<li><div><strong>Plantilla del catálogo de rutas</strong><span>incluye un catálogo ficticio con las posibles rutas de una tarea para que las reemplaces por las tuyas.</span></div></li>
+<li><div><strong>Playbook de implementación</strong><span>explica cómo integrar las piezas en cuatro pasos, con comprobaciones, una instrucción lista para darle a tu IA y ayuda para resolver errores.</span></div></li>
+<li><div><strong>Pruebas automatizadas</strong><span>comprueba la pausa, la parada con bloqueo, el filtro de ventanas y la elección de la ruta con eventos ficticios, sin vigilar tu pantalla.</span></div></li>
+<li><div><strong>Banco de pruebas de respuesta</strong><span>mide cuánto tarda en activarse la pausa y comprueba qué pasa al presionar Esc dos veces en una pantalla virtual, sin mover tu mouse.</span></div></li>
 </ul>
 </div>
 </div>

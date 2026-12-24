@@ -330,7 +330,7 @@
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">In one sentence</p>
+<p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You can pause the agent’s next click by moving the mouse or pressing a key.</strong> The kit includes a mouse and keyboard monitor, a window filter, and a guide to choosing what to automate. You connect these tools to the agent you already use. Start in a test environment with Linux and X11.</p>
 <ul class="tres-j">
 <li>Mouse or keyboard activity pauses the agent. Press Esc twice to keep it stopped.</li>
@@ -505,6 +505,36 @@
 <li><div><strong>Undoing a completed action</strong><span>The kit can block the next step.</span></div></li>
 <li><div><strong>Covering every app</strong><span>The rule depends on the name the window reports.</span></div></li>
 <li><div><strong>Running the filter on Wayland</strong><span>Wayland is another graphical session. The kit is built to identify windows on X11.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you pause your agent’s next step on Linux with your mouse or keyboard and decide when it resumes. You get everything in the list below. It’s open source, free, and requires no API keys. You’ll need Linux, Python 3.10 or later, and an agent you can connect to the kit.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Main components</h3>
+<ul class="lista sim">
+<li><div><strong>Mouse and keyboard monitor</strong><span>signals a pause when you move the mouse, click, or press a key. Press Esc twice in quick succession to trigger a locked stop.</span></div></li>
+<li><div><strong>Terminal controls for the brake</strong><span>lets you start the monitor, check its status, and resume after a pause, all from the terminal.</span></div></li>
+<li><div><strong>Brake signal with a short expiration</strong><span>stores the brake signal without recording which keys you press. The check blocks the step if the signal is missing or expired.</span></div></li>
+<li><div><strong>Step checks and screenshot masking</strong><span>checks the brake before and after each connected step and replaces any blocked screenshot with a masked image.</span></div></li>
+<li><div><strong>Window filter</strong><span>blocks windows that match listed terms such as “password,” “bank,” and “incognito,” or that don’t provide enough information to identify them.</span></div></li>
+<li><div><strong>Route priority</strong><span>identifies the first available route in order of priority, starting with an authorized direct connection (API), followed by a local terminal command, an agent connector (MCP), and finally the browser interface. It doesn’t execute the task.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What’s included</h3>
+<ul class="lista sim">
+<li><div><strong>Agent integration examples</strong><span>shows how to connect the brake to Claude Code and Playwright, a tool for controlling the browser.</span></div></li>
+<li><div><strong>Window filter rules template</strong><span>includes additional terms for flagging windows to block and a sample exception you can adapt.</span></div></li>
+<li><div><strong>Route catalog template</strong><span>includes a sample catalog of available routes for a fictional task that you can replace with your own.</span></div></li>
+<li><div><strong>Implementation playbook</strong><span>walks you through setup in four steps, with checks, a ready-to-use prompt for your AI, and troubleshooting help.</span></div></li>
+<li><div><strong>Automated tests</strong><span>tests the pause, locked stop, window filter, and route selection with simulated events, without monitoring your screen.</span></div></li>
+<li><div><strong>Timing benchmark</strong><span>measures how long it takes to pause and tests pressing Esc twice on a virtual display without moving your mouse.</span></div></li>
 </ul>
 </div>
 </div>

@@ -20,6 +20,28 @@ O [guia](https://inematds.github.io/freio-do-agente/guia/#jeitos) tem três cena
 
 > Leia o README e o playbook. Com meu sim, baixe o kit em uma pasta de teste e rode a suíte sem tocar no meu desktop. Mostre onde os passos do meu agente consultariam o freio. Aguarde meu sim antes de monitorar meu ambiente ou mudar a configuração.
 
+## O que vem no kit
+
+Este kit serve para você pausar o próximo passo do seu agente no Linux com o mouse ou o teclado e decidir quando ele continua. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Vigia de mouse e teclado](freio/backends.py)**: sinaliza pausa quando você mexe no mouse, clica ou tecla; Esc duas vezes seguidas trava a parada.
+- **[Painel de comandos do freio](freio/__main__.py)**: liga o vigia, mostra o estado e retoma depois da pausa, tudo pelo terminal.
+- **[Estado com validade curta](freio/estado.py)**: guarda o sinal do freio sem registrar teclas; se ele falta ou vence, a checagem recusa o passo.
+- **[Checagem por passo e foto coberta](freio/integracao.py)**: confere o freio antes e depois de cada passo ligado a ele e troca a captura recusada por uma tarja.
+- **[Filtro de janelas](freio/janelas.py)**: recusa janelas com termos da lista, como “password”, “banco” e “incógnito”, ou sem identificação suficiente.
+- **[Escada de escolha da automação](freio/escada.py)**: indica a primeira opção disponível, nesta ordem: API autorizada, comando local, MCP (conector) e navegador. Não executa nada.
+
+**O que vem junto**
+
+- **[Exemplos de ligação com o agente](exemplos)**: mostra como ligar o freio ao Claude Code e ao Playwright, ferramenta que controla o navegador.
+- **[Modelo de regras de janelas](exemplos/politica.json)**: traz termos extras de janelas a recusar e um exemplo de exceção, para você adaptar.
+- **[Modelo de catálogo de caminhos](exemplos/rotas.json)**: traz um catálogo fictício com os caminhos possíveis de uma tarefa, para você trocar pelos seus.
+- **[Playbook de implementação](PLAYBOOK.md)**: explica a montagem em quatro etapas, com conferências, um pedido pronto para a sua IA e ajuda para erros.
+- **[Testes automáticos](tests)**: confere pausa, parada, filtro e escolha de caminho com eventos fictícios, sem vigiar sua tela.
+- **[Bancada de medição](bancada/latencia_xvfb.py)**: mede o tempo até a pausa e testa o Esc duplo em uma tela virtual, sem mover o seu mouse.
+
 ## Instalação técnica
 
 - O kit usa Python 3.10+ no Linux, sem pacotes Python externos. Testes básicos usam eventos fictícios.
