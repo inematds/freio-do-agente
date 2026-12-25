@@ -20,6 +20,13 @@ La [guía](https://inematds.github.io/freio-do-agente/guia/es/#jeitos) tiene tre
 
 > Lee el README y el playbook. Cuando te dé mi aprobación, descarga el kit en una carpeta de prueba y ejecuta la suite sin tocar mi escritorio. Muéstrame en qué pasos mi agente consultaría el freno. Espera mi aprobación antes de monitorear mi entorno o cambiar la configuración.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el freno funciona en tu Linux sin clave de API y sin cobro por uso. Solo necesitas tener ya el agente de IA que quieres pausar. Si es de pago, aplica el plan que ya usas: revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Lee el README y el playbook, ejecuta las pruebas con tu sí y te muestra dónde conectar el freno. Esto consume el límite del plan de tu agente.
+- **⚙️ Programa, sin IA:** Monitor de mouse y teclado, verificación de cada paso, filtro de ventanas, elección de ruta y pruebas. Todo funciona en la computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a pausar el siguiente paso de tu agente en Linux con el mouse o el teclado y a decidir cuándo puede continuar. Para eso, recibes lo siguiente:

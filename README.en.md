@@ -20,6 +20,13 @@ The [guide](https://inematds.github.io/freio-do-agente/guia/en/#jeitos) has thre
 
 > Read the README and the playbook. Once I give you the go-ahead, download the kit into a test folder and run the suite without touching my desktop. Show me where my agent would check the brake before taking a step. Wait for my go-ahead before monitoring my environment or changing the configuration.
 
+## How much it costs
+
+The guide and the kit are free, and the pause check runs on your Linux system with no API key and no usage fees. You only need to already have the AI agent you want to pause. If it's a paid agent, the plan you already use applies: check the price on the official website.
+
+- **🧠 AI:** Reads the README and the playbook, runs the tests with your OK, and shows you where to connect the pause check. This uses up your agent's plan limit.
+- **⚙️ Software, no AI:** Mouse and keyboard monitor, a check on every step, window filter, route selection, and tests. Everything runs on your computer, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you pause your agent’s next step on Linux with your mouse or keyboard and decide when it resumes. Here’s what you get:
